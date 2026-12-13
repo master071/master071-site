@@ -1,0 +1,9 @@
+[
+  { "old": "/kultivaciya.html", "new": "/uslugi/vspashka-ogorodov-efremov/", "status": "compatibility-page-on-new-domain" },
+  { "old": "/vspashka.html", "new": "/uslugi/vspashka-ogorodov-efremov/", "status": "compatibility-page-on-new-domain" },
+  { "old": "/pokos-travy.html", "new": "/uslugi/pokos-travy-efremov/", "status": "compatibility-page-on-new-domain" },
+  { "old": "/opilovka-derevev.html", "new": "/uslugi/opilovka-derevev-efremov/", "status": "compatibility-page-on-new-domain" },
+  { "old": "/ceny.html", "new": "/ceny/", "status": "compatibility-page-on-new-domain" },
+  { "old": "/kontakty.html", "new": "/kontakty/", "status": "compatibility-page-on-new-domain" }
+]
+

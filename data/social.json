@@ -1,0 +1,12 @@
+{
+  "vkCommunity": "https://vk.ru/perepashka",
+  "telegramBot": "",
+  "optionalIntegrations": {
+    "vkCommunityMessages": false,
+    "vkPersonalMessages": false,
+    "telegramPersonalMessages": false,
+    "yandexEmail": false
+  },
+  "note": "Интеграции заявок добавляются через серверную функцию. Секретные токены хранятся только в настройках сервера, не в этом файле и не в браузере."
+}
+
