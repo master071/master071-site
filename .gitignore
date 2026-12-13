@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+_site/
+dist/
+.env
+.env.*
+!.env.example
+.wrangler/
+npm-debug.log*
+
