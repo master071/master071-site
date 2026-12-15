@@ -148,7 +148,14 @@
     "serviceLabel": "1. Вид работ",
     "qtyLabel": "2. Объём (сотки или деревья)",
     "summaryLabel": "Предварительная стоимость",
-    "applyBtnText": "Перенести расчёт в заявку"
+    "applyBtnText": "Перенести расчёт в заявку",
+    "keys": [
+      "plowing_clean",
+      "cultivation",
+      "mowing_lawn",
+      "mowing_tall",
+      "tree_pruning"
+    ]
   },
   "steps": {
     "title": "Порядок ",

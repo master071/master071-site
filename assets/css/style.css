@@ -1179,7 +1179,24 @@ p { text-wrap: pretty; }
 @media (max-width: 760px) {
   body { padding-bottom: 82px; }
   .header-order-btn { display: none; }
-  .services-grid, .blog-grid, .equip-grid, .related-grid, .article-kf, .works-grid, .faq-grid, .admin-grid, .form-row-2, .footer-grid, .steps-grid, .pain-cta, .crm-grid-info, .font-ctrl-grid, .facts-grid.is-two-col, .about-hero-actions, .about-cta-row { grid-template-columns: 1fr; }
+  /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: на мобильных экранах (<= 760px) карту скрываем, чтобы блок контактов умещался в экран */
+  .map-box { display: none !important; }
+  .services-grid, .blog-grid, .equip-grid, .related-grid, .article-kf, .works-grid, .faq-grid, .admin-grid, .footer-grid, .steps-grid, .pain-cta, .crm-grid-info, .font-ctrl-grid, .facts-grid.is-two-col, .about-hero-actions, .about-cta-row { grid-template-columns: 1fr; }
+  /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: компактная форма на мобильных, чтобы вся карточка заявки (включая слайдер и кнопку) целиком помещалась на одном экране */
+  .form-row-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .form-card { padding: 14px 13px; border-radius: 18px; }
+  .form-card h3, .form-card h2 { margin-bottom: 8px !important; font-size: 18px !important; line-height: 1.22; }
+  .form-card .form-grid { gap: 8px; }
+  .form-card .field-group { gap: 3px; min-width: 0; }
+  .form-card .field-label { font-size: 12.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .form-card .input, .form-card .select { height: 39px; padding: 6px 10px; font-size: 14px; }
+  .form-card .captcha-box { padding: 7px 10px; gap: 5px; border-radius: 12px; }
+  .form-card .captcha-header { font-size: 12px; }
+  .form-card .slider-track { height: 36px; }
+  .form-card .slider-thumb { height: 28px; top: 3px; }
+  .form-card .slider-prompt { font-size: 12.5px; padding: 0 10px 0 46px; }
+  .form-card .consent-label { font-size: 12px; line-height: 1.3; gap: 7px; }
+  .form-card .btn[type="submit"] { min-height: 42px; padding: 8px 14px; }
   .crm-stats { grid-template-columns: 1fr 1fr; }
   .cookie-pill { left: 12px; right: 12px; bottom: 84px; justify-content: space-between; z-index: 125; transition: bottom 0.26s var(--ease), opacity 0.24s var(--ease); }
   .scroll-top-btn { right: 12px; bottom: 136px; transition: bottom 0.26s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s, background 0.2s var(--ease), border-color 0.2s var(--ease); }
@@ -1261,4 +1278,7 @@ p { text-wrap: pretty; }
   .btn { font-size: 13.5px; padding: 8px 10px; }
   .contact-phone-num { font-size: 15px; }
   .stat-value { font-size: 14px; }
+}
+@media (max-width: 345px) {
+  .form-row-2 { grid-template-columns: 1fr; }
 }

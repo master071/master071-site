@@ -290,7 +290,8 @@
       serviceLabel: "1. Вид работ",
       qtyLabel: "2. Объём (сотки или деревья)",
       summaryLabel: "Предварительная стоимость",
-      applyBtnText: "Перенести расчёт в заявку"
+      applyBtnText: "Перенести расчёт в заявку",
+      keys: ["plowing_clean", "cultivation", "mowing_lawn", "mowing_tall", "tree_pruning"]
     },
     steps: {
       title: "Порядок ",
@@ -1494,15 +1495,20 @@
       el.textContent = prefix + formatRub(svc.rate) + suffix;
     });
 
-    /* Калькулятор: обновляем список услуг */
+    /* Калькулятор: обновляем компактный список услуг (без цен в скобках, с выбором состава через админку) */
     var selectEl = qs("#calcService");
     if (selectEl) {
       var curVal = selectEl.value;
-      selectEl.innerHTML = Object.keys(SITE.services).map(function (k) {
+      var calcCfg = SITE.calculator || {};
+      var calcKeys = Array.isArray(calcCfg.keys) && calcCfg.keys.length
+        ? calcCfg.keys.filter(function (k) { return !!SITE.services[k]; })
+        : ["plowing_clean", "cultivation", "mowing_lawn", "mowing_tall", "tree_pruning"].filter(function (k) { return !!SITE.services[k]; });
+      if (!calcKeys.length) calcKeys = Object.keys(SITE.services).slice(0, 5);
+      selectEl.innerHTML = calcKeys.map(function (k) {
         var s = SITE.services[k];
-        return '<option value="' + esc(k) + '">' + esc(s.title) + " — " + formatRub(s.rate) + " / " + esc(s.unit) + "</option>";
+        return '<option value="' + esc(k) + '">' + esc(s.title) + "</option>";
       }).join("");
-      if (SITE.services[curVal]) selectEl.value = curVal;
+      if (calcKeys.indexOf(curVal) !== -1) selectEl.value = curVal;
     }
 
     renderHomeBlocks();
@@ -2359,11 +2365,19 @@
       var ld = SITE.leadSection || {};
       var activeHpKeys = Array.isArray(hp.keys) && hp.keys.length
         ? hp.keys
-        : ["plowing_clean", "plowing_virgin", "cultivation", "mowing_lawn", "mowing_tall", "tree_pruning"];
+        : ["clearing_site", "mowing_tall", "plowing_clean", "tree_pruning", "cleanup_harvest"];
       var hpCheckboxesHtml = Object.keys(SITE.services).map(function (k) {
         var s = SITE.services[k];
         var checked = activeHpKeys.indexOf(k) !== -1 ? " checked" : "";
         return '<label class="check-tile"><input type="checkbox" data-hp-key="' + esc(k) + '"' + checked + '><span>' + esc(s.title) + " (" + formatRub(s.rate) + ")</span></label>";
+      }).join("");
+      var activeCalcKeys = Array.isArray(calc.keys) && calc.keys.length
+        ? calc.keys
+        : ["plowing_clean", "cultivation", "mowing_lawn", "mowing_tall", "tree_pruning"];
+      var calcCheckboxesHtml = Object.keys(SITE.services).map(function (k) {
+        var s = SITE.services[k];
+        var checked = activeCalcKeys.indexOf(k) !== -1 ? " checked" : "";
+        return '<label class="check-tile"><input type="checkbox" data-calc-key="' + esc(k) + '"' + checked + '><span>' + esc(s.title) + "</span></label>";
       }).join("");
 
       var svcCardsHtml = (hs.items || []).map(function (it, i) {
@@ -2417,6 +2431,7 @@
         headingFlds("calcTFull", "calcTHl", "Калькулятор — заголовок (H2)", calc.title, calc.titleAccent, "") +
         area("calcS", "Калькулятор — подзаголовок", calc.subtitle, true) +
         fld("calcApply", "Кнопка переноса в заявку", calc.applyBtnText) +
+        '<div class="field-group" style="grid-column:1/-1;"><label class="field-label">Какие услуги показывать в выпадающем списке калькулятора</label><div class="admin-grid">' + calcCheckboxesHtml + "</div></div>" +
         headingFlds("stTFull", "stTHl", "Этапы работы — заголовок (H2)", st.title, st.titleAccent, "") +
         "</div>" + stepsHtml + "</div></details>" +
 
@@ -3118,6 +3133,11 @@
       SITE.calculator.titleAccent = calcH.accent;
       SITE.calculator.subtitle = val("calcS");
       SITE.calculator.applyBtnText = val("calcApply").trim();
+      var calcBoxes = qsa("[data-calc-key]");
+      if (calcBoxes.length) {
+        var pickedCalc = calcBoxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.getAttribute("data-calc-key"); });
+        if (pickedCalc.length) SITE.calculator.keys = pickedCalc;
+      }
 
       var stH = splitH(val("stTFull"), val("stTHl"));
       SITE.steps.title = stH.prefix;
