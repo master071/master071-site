@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /spasibo/
+Disallow: /politika/
+Disallow: /soglasie/
+Disallow: /blog/article/
+Disallow: /worker/
+Disallow: /*.docx$
+Disallow: /README.md
+
+User-agent: Yandex
+Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&admin
+
+Sitemap: https://master071.ru/sitemap.xml

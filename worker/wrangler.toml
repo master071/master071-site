@@ -1,0 +1,7 @@
+name = "master71-lead-relay"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://master071.ru,https://www.master071.ru"
+YANDEX_TO_EMAIL = "perepashka71@yandex.ru"

@@ -1,0 +1,9 @@
+{
+  "name": "master71-lead-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serverless lead relay for Master71 (VK Community, VK DM, Yandex Mail, Telegram)",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
