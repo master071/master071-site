@@ -124,6 +124,23 @@
     return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>';
   }
 
+  /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: вспомогательная SVG-иконка крестика/плюса для FAQ и функция настройки кадрирования (фокус + режим заполнения) */
+  function faqPlusSvg() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>';
+  }
+
+  function applyImgStyle(imgEl, pos, fit) {
+    if (!imgEl) return;
+    imgEl.style.objectPosition = (pos && String(pos).trim()) ? pos : "50% 50%";
+    imgEl.style.objectFit = fit === "contain" ? "contain" : "cover";
+  }
+
+  function imgInlineStyle(pos, fit) {
+    var p = (pos && String(pos).trim()) ? pos : "50% 50%";
+    var f = fit === "contain" ? "contain" : "cover";
+    return ' style="object-position:' + esc(p) + ';object-fit:' + f + ';"';
+  }
+
   function phoneSvg(size) {
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
   }
@@ -188,6 +205,8 @@
         "Фотоотчёт готового участка по запросу"
       ],
       image: "uploads/hero-wide.webp",
+      imagePos: "50% 35%",
+      imageFit: "cover",
       imageAlt: "Вспашка земли и уход за участком Мастер71 в Ефремове",
       stats: [
         { value: "1 500 ₽", label: "Минимальный заказ", isMinOrder: true },
@@ -286,8 +305,10 @@
     video: {
       title: "Видео ",
       titleAccent: "реальной работы",
-      embedUrl: "https://vkvideo.ru/video_ext.php?oid=-222913962&id=456239063&hash=f14538181d5fb6361b",
+      embedUrl: "https://vkvideo.ru/video_ext.php?oid=-222913962&id=456239062",
       posterImage: "uploads/cultivation.webp",
+      posterPos: "50% 45%",
+      posterFit: "cover",
       posterAlt: "Видео вспашки земли мотоблоком в Ефремове и районе",
       playBtnText: "Смотреть видео работы",
       vkBtnText: "Фото и отзывы в ВКонтакте"
@@ -434,20 +455,23 @@
       lead: "Точную сумму называем до начала работ, оплата — после приёмки участка."
     },
     about: {
-      h1Prefix: "Меня зовут ",
-      h1Accent: "Максим Пурин",
-      lead: "Более 10 лет занимаюсь вспашкой земли, покосом травы, опиловкой деревьев и комплексной расчисткой участков в Ефремове и по Тульской области.",
+      h1Prefix: "Пурин Максим — ",
+      h1Accent: "частный мастер по уходу за участком",
+      lead: "Более 10 лет выполняю вспашку земли мотоблоком, покос травы триммером, опиловку деревьев и расчистку участков в Ефремове и по Тульской области.",
+      image: "uploads/master-portrait.webp",
+      imagePos: "50% 18%",
+      imageFit: "cover",
+      imageAlt: "Частный мастер Максим Пурин на участке со своей техникой",
       paragraphs: [
-        "Здравствуйте! Меня зовут Пурин Максим, и уже больше 10 лет я лично помогаю владельцам дач, огородов и загородных домов приводить землю в порядок — от первой расчистки запущенной территории до мягкой грядки под посадку.",
-        "Работаю сам, без посредников и случайных подсобников. На участок приезжаю со своей полностью обслуженной техникой: тяжёлыми мотоблоками с плугом и коваными фрезами, мощными триммерами с леской и стальными дисками, а также бензопилами. Вам не нужно искать удлинители, топливо или инструмент.",
-        "Знаю, за что чаще всего переживают заказчики: чтобы не повредить теплицу, ягодные кусты и забор, чтобы цена не выросла в процессе и чтобы работа была сделана на совесть. Поэтому итоговую сумму согласуем до начала выезда, а оплату беру только после вашей приёмки результата (или фотоотчёта, если вы находитесь в другом городе)."
+        "Работаю сам, без посредников и случайных наёмных бригад. Помогаю дачникам и владельцам частных домов приводить участки в порядок — от расчистки зарослей до готовой земли под посадку.",
+        "Приезжаю со своей полностью обслуженной техникой и топливом: тяжёлыми мотоблоками с плугом и фрезами, триммерами с леской и стальными дисками, бензопилами.",
+        "Бережно отношусь к теплицам, посадкам и заборам. Точную цену согласуем до начала выезда, а оплату принимаю только после вашей приёмки результата или по фотоотчёту."
       ],
       facts: [
-        "Пурин Максим — личная ответственность и опыт более 10 лет",
-        "Своя исправная техника: мотоблоки, триммеры, бензопилы",
-        "Аккуратно работаю рядом с теплицами, посадками и забором",
-        "Точная цена согласуется до старта и не меняется в конце",
-        "Оплата после приёмки участка на месте или по фотоотчёту"
+        "Работаю лично — сам общаюсь с заказчиком и отвечаю за качество",
+        "Приезжаю со своей исправной техникой, инструментом и ГСМ",
+        "Аккуратно прохожу рядом с теплицами, ягодными кустами и забором",
+        "Фиксированная смета до старта и оплата только по факту работ"
       ],
       equipmentTitle: "Какой техникой выполняю работы",
       equipment: [
@@ -552,7 +576,13 @@
         ]
       }
     ],
-    footer: { desc: "Вспашка земли мотоблоком, покос травы триммером и опиловка деревьев со своей техникой. Честная цена до начала работ, оплата — по факту.", col1Title: "Услуги", col2Title: "Разделы", col3Title: "Контакты и площадки" },
+    footer: {
+      desc: "Вспашка земли мотоблоком, покос травы триммером и опиловка деревьев со своей техникой. Честная цена до начала работ, оплата — по факту.",
+      col1Title: "Услуги",
+      col2Title: "Разделы",
+      col3Title: "Контакты и площадки",
+      legalDisclaimer: "Указанные цены носят информационный характер и не являются публичной офертой (ст. 437 ГК РФ). Точная стоимость работ согласуется индивидуально до выезда."
+    },
     cookie: { text: "Мы используем cookie для работы сайта", linkText: "Подробнее", btnText: "Согласен" },
     seo: {
       home: {
@@ -836,7 +866,7 @@
       });
     }
 
-    /* 3. Мобильная панель быстрого звонка */
+    /* 3. Мобильная панель быстрого звонка (скрывается при прокрутке вниз, возвращается при прокрутке вверх) */
     if (!qs(".mobile-dock")) {
       var dock = document.createElement("div");
       dock.className = "mobile-dock";
@@ -845,6 +875,27 @@
         '<a class="btn btn-primary" href="' + cleanTelHref(SITE.phone1) + '" data-phone1-link>Позвонить</a>' +
         '<a class="btn btn-vk" href="' + esc(SITE.vkUrl) + '" target="_blank" rel="noopener noreferrer" data-vk-link>ВКонтакте</a>';
       document.body.appendChild(dock);
+    }
+
+    if (!window.__m71DockScrollBound) {
+      window.__m71DockScrollBound = true;
+      var lastScrollY = window.scrollY || 0;
+      window.addEventListener("scroll", function () {
+        var curY = Math.max(0, window.scrollY || 0);
+        var dockEl = qs(".mobile-dock");
+        if (!dockEl) return;
+        if (curY <= 70) {
+          dockEl.classList.remove("is-hidden-scroll");
+          document.body.classList.remove("is-dock-hidden");
+        } else if (curY > lastScrollY + 8 && curY > 100) {
+          dockEl.classList.add("is-hidden-scroll");
+          document.body.classList.add("is-dock-hidden");
+        } else if (curY < lastScrollY - 6) {
+          dockEl.classList.remove("is-hidden-scroll");
+          document.body.classList.remove("is-dock-hidden");
+        }
+        lastScrollY = curY;
+      }, { passive: true });
     }
   }
 
@@ -865,9 +916,11 @@
 
     if (accepted) {
       banner.classList.add("is-hidden");
+      document.body.classList.add("is-cookie-accepted");
       return;
     }
     banner.classList.remove("is-hidden");
+    document.body.classList.remove("is-cookie-accepted");
     if (cb && cb.dataset.boundCookie !== "1") {
       cb.dataset.boundCookie = "1";
       cb.addEventListener("click", function () {
@@ -876,6 +929,7 @@
           document.cookie = "master71_cookies=1; path=/; max-age=31536000; SameSite=Lax";
         } catch (e) {}
         banner.classList.add("is-hidden");
+        document.body.classList.add("is-cookie-accepted");
       });
     }
   }
@@ -911,9 +965,10 @@
     }
 
     var hImg = qs("#homeHeroImg");
-    if (hImg && h.image) {
-      hImg.src = resolveUrl(h.image);
+    if (hImg) {
+      if (h.image) hImg.src = resolveUrl(h.image);
       if (h.imageAlt) hImg.alt = h.imageAlt;
+      applyImgStyle(hImg, h.imagePos || "50% 35%", h.imageFit);
     }
 
     var hStats = qs("#homeHeroStats");
@@ -950,7 +1005,7 @@
           return "<li>" + checkSvg(17) + "<span>" + esc(b) + "</span></li>";
         }).join("");
         return '<article class="service-card">' +
-          '<div class="service-thumb"><img src="' + esc(resolveUrl(item.image)) + '" alt="' + esc(item.imageAlt || item.title) + '" loading="lazy" width="640" height="400"></div>' +
+          '<div class="service-thumb"><img src="' + esc(resolveUrl(item.image)) + '" alt="' + esc(item.imageAlt || item.title) + '"' + imgInlineStyle(item.imagePos, item.imageFit) + ' loading="lazy" width="640" height="400"></div>' +
           '<div class="service-body">' +
           '<div class="service-top-row"><span class="service-tag">' + esc(item.tag) + '</span>' +
           '<span class="service-price" data-price-key="' + esc(item.priceKey) + '" data-price-prefix="' + esc(item.pricePrefix || "") + '" data-price-suffix="' + esc(item.priceSuffix || "") + '">' + esc(priceText) + "</span></div>" +
@@ -1001,9 +1056,10 @@
     var vWrap = qs("[data-video-embed]");
     if (vWrap && vid.embedUrl) vWrap.setAttribute("data-video-embed", vid.embedUrl);
     var vImg = qs("#videoPosterImg");
-    if (vImg && vid.posterImage) {
-      vImg.src = resolveUrl(vid.posterImage);
+    if (vImg) {
+      if (vid.posterImage) vImg.src = resolveUrl(vid.posterImage);
       if (vid.posterAlt) vImg.alt = vid.posterAlt;
+      applyImgStyle(vImg, vid.posterPos || "50% 45%", vid.posterFit);
     }
     var vPlay = qs("#videoPlayBtn");
     if (vPlay && vid.playBtnText) {
@@ -1049,7 +1105,7 @@
         var rt = a.readTime ? "<span>• " + esc(a.readTime) + "</span>" : "";
         return '<article class="post-card rv">' +
           '<a class="post-thumb" href="' + esc(artUrl) + '">' +
-          '<img src="' + esc(resolveUrl(a.image || "uploads/hero-wide.webp")) + '" alt="' + esc(a.title) + '" loading="lazy"></a>' +
+          '<img src="' + esc(resolveUrl(a.image || "uploads/hero-wide.webp")) + '" alt="' + esc(a.title) + '"' + imgInlineStyle(a.imagePos, a.imageFit) + ' loading="lazy"></a>' +
           '<div class="post-body">' +
           '<div class="post-meta"><span class="post-category">' + esc(a.category || "Советы") + "</span><span>" + fmtDate(a.date) + "</span>" + rt + "</div>" +
           '<h3 class="post-title"><a href="' + esc(artUrl) + '">' + esc(a.title) + "</a></h3>" +
@@ -1071,7 +1127,7 @@
     var fqGrid = qs("#homeFaqGrid");
     if (fqGrid && Array.isArray(fq.items) && fq.items.length) {
       fqGrid.innerHTML = fq.items.map(function (it) {
-        return '<details class="faq-item"><summary><span class="faq-q">' + esc(it.q) + '</span><span class="faq-plus" aria-hidden="true">+</span></summary><div class="faq-progress-track"><div class="faq-progress-fill"></div></div><div class="faq-body">' + esc(it.a) + "</div></details>";
+        return '<details class="faq-item"><summary><span class="faq-q">' + esc(it.q) + '</span><span class="faq-plus" aria-hidden="true">' + faqPlusSvg() + '</span></summary><div class="faq-progress-track"><div class="faq-progress-fill"></div></div><div class="faq-body">' + esc(it.a) + "</div></details>";
       }).join("");
       initFaqAnimation();
     }
@@ -1108,9 +1164,10 @@
       extra.style.display = sp.extraLead ? "block" : "none";
     }
     var img = qs("#svcHeroImg");
-    if (img && sp.image) {
-      img.src = resolveUrl(sp.image);
+    if (img) {
+      if (sp.image) img.src = resolveUrl(sp.image);
       if (sp.imageAlt) img.alt = sp.imageAlt;
+      applyImgStyle(img, sp.imagePos, sp.imageFit);
     }
     var ordBtn = qs("#svcHeroOrderBtn");
     if (ordBtn && sp.orderBtnText) ordBtn.textContent = sp.orderBtnText;
@@ -1129,7 +1186,7 @@
           '<div class="work-card-head"><div class="work-num">' + num + "</div><h3>" + esc(w.title) + "</h3></div>" +
           "<p>" + esc(w.desc) + "</p>" +
           '<details class="work-details">' +
-          "<summary><span>Подробнее о работе</span><span class=\"work-toggle-ico\" aria-hidden=\"true\">+</span></summary>" +
+          "<summary><span>Подробнее о работе</span><span class=\"work-toggle-ico\" aria-hidden=\"true\">" + faqPlusSvg() + "</span></summary>" +
           '<div class="work-details-body"><p>' + esc(extraText) + "</p>" +
           '<a class="work-pick-link" href="#zayavka" data-pick-service="' + esc(w.title) + '">Выбрать в заявке →</a>' +
           "</div></details>" +
@@ -1246,6 +1303,12 @@
     if (pWrap && Array.isArray(ab.paragraphs) && ab.paragraphs.length) {
       pWrap.innerHTML = ab.paragraphs.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
     }
+    var aboutImg = qs("#aboutPhotoImg");
+    if (aboutImg) {
+      aboutImg.src = resolveUrl(ab.image || "uploads/master-portrait.webp");
+      if (ab.imageAlt) aboutImg.alt = ab.imageAlt;
+      applyImgStyle(aboutImg, ab.imagePos || "50% 18%", ab.imageFit);
+    }
     var fWrap = qs("#aboutFacts");
     if (fWrap && Array.isArray(ab.facts) && ab.facts.length) {
       fWrap.innerHTML = ab.facts.map(function (f) {
@@ -1263,6 +1326,31 @@
     }
   }
 
+  /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: виджет карты (на странице Контактов и на всех страницах услуг) */
+  function renderMapBoxes() {
+    var cp = SITE.contactsPage || {};
+    qsa("[data-map-box], #contactsMapBox").forEach(function (mapBox) {
+      if (cp.mapEnabled === false) {
+        mapBox.style.display = "none";
+        return;
+      }
+      mapBox.style.display = "flex";
+      var mTitle = qs("[data-map-title], #contactsMapTitle", mapBox);
+      if (mTitle && cp.mapTitle) mTitle.textContent = cp.mapTitle;
+      var mHint = qs("[data-map-hint], #contactsMapHint", mapBox);
+      if (mHint && cp.mapHint) mHint.textContent = cp.mapHint;
+      var mLink = qs("[data-map-link], #contactsMapLink", mapBox);
+      if (mLink && cp.mapLinkUrl) mLink.href = cp.mapLinkUrl;
+      var mIframe = qs("[data-map-iframe], #contactsMapIframe", mapBox);
+      if (mIframe && cp.mapEmbedUrl) {
+        var targetSrc = cp.mapEmbedUrl;
+        if (window.location.protocol !== "file:" && mIframe.getAttribute("src") !== targetSrc) {
+          mIframe.setAttribute("src", targetSrc);
+        }
+      }
+    });
+  }
+
   function renderContactsPage() {
     if (currentPageKey() !== "kontakty") return;
     var cp = SITE.contactsPage || {};
@@ -1272,28 +1360,6 @@
     if (lead && cp.lead) lead.textContent = cp.lead;
     var ft = qs("#contactsFormTitle");
     if (ft && cp.formTitle) ft.textContent = cp.formTitle;
-
-    var mapBox = qs("#contactsMapBox");
-    if (mapBox) {
-      if (cp.mapEnabled === false) {
-        mapBox.style.display = "none";
-      } else {
-        mapBox.style.display = "flex";
-        var mTitle = qs("#contactsMapTitle", mapBox);
-        if (mTitle && cp.mapTitle) mTitle.textContent = cp.mapTitle;
-        var mHint = qs("#contactsMapHint", mapBox);
-        if (mHint && cp.mapHint) mHint.textContent = cp.mapHint;
-        var mLink = qs("#contactsMapLink", mapBox);
-        if (mLink && cp.mapLinkUrl) mLink.href = cp.mapLinkUrl;
-        var mIframe = qs("#contactsMapIframe", mapBox);
-        if (mIframe && cp.mapEmbedUrl) {
-          var targetSrc = cp.mapEmbedUrl;
-          if (window.location.protocol !== "file:" && mIframe.getAttribute("src") !== targetSrc) {
-            mIframe.setAttribute("src", targetSrc);
-          }
-        }
-      }
-    }
   }
 
   function applyTypography() {
@@ -1444,6 +1510,11 @@
     renderPricesPage();
     renderAboutPage();
     renderContactsPage();
+    renderMapBoxes();
+    var legalTxt = (SITE.footer && SITE.footer.legalDisclaimer) || DEFAULT_CONFIG.footer.legalDisclaimer;
+    qsa("[data-legal-disclaimer]").forEach(function (el) {
+      el.textContent = legalTxt;
+    });
     initCookie();
     initScrollReveal();
     initAnalytics();
@@ -1861,7 +1932,7 @@
       var rt = a.readTime ? "<span>• " + esc(a.readTime) + "</span>" : "";
       return '<article class="post-card rv">' +
         '<a class="post-thumb" href="' + esc(artUrl) + '">' +
-        '<img src="' + esc(resolveUrl(a.image || "uploads/hero-wide.webp")) + '" alt="' + esc(a.title) + '" loading="lazy"></a>' +
+        '<img src="' + esc(resolveUrl(a.image || "uploads/hero-wide.webp")) + '" alt="' + esc(a.title) + '"' + imgInlineStyle(a.imagePos, a.imageFit) + ' loading="lazy"></a>' +
         '<div class="post-body">' +
         '<div class="post-meta"><span class="post-category">' + esc(a.category || "Советы") + "</span><span>" + fmtDate(a.date) + "</span>" + rt + "</div>" +
         '<h2 class="post-title"><a href="' + esc(artUrl) + '">' + esc(a.title) + "</a></h2>" +
@@ -1948,7 +2019,7 @@
         related.map(function (r) {
           var rUrl = resolveUrl("blog/article/") + "?slug=" + encodeURIComponent(r.slug);
           return '<article class="post-card">' +
-            '<a class="post-thumb" href="' + esc(rUrl) + '"><img src="' + esc(resolveUrl(r.image || "uploads/hero-wide.webp")) + '" alt="' + esc(r.title) + '" loading="lazy"></a>' +
+            '<a class="post-thumb" href="' + esc(rUrl) + '"><img src="' + esc(resolveUrl(r.image || "uploads/hero-wide.webp")) + '" alt="' + esc(r.title) + '"' + imgInlineStyle(r.imagePos, r.imageFit) + ' loading="lazy"></a>' +
             '<div class="post-body"><div class="post-meta"><span class="post-category">' + esc(r.category || "Советы") + "</span><span>" + fmtDate(r.date) + "</span></div>" +
             '<h3 class="post-title"><a href="' + esc(rUrl) + '">' + esc(r.title) + "</a></h3>" +
             '<a class="post-link" href="' + esc(rUrl) + '">Читать статью →</a></div></article>';
@@ -1963,7 +2034,7 @@
       '<div class="post-meta"><span class="post-category">' + esc(art.category || "Советы") + "</span><span>" + fmtDate(art.date) + "</span>" + rtHtml + "</div>" +
       '<h1 class="hero-title" style="font-size:clamp(24px,2.8vw,34px);margin-top:10px;">' + esc(art.title) + "</h1>" +
       shortHtml +
-      (art.image ? '<div class="article-cover"><img src="' + esc(resolveUrl(art.image)) + '" alt="' + esc(art.title) + '"></div>' : "") +
+      (art.image ? '<div class="article-cover"><img src="' + esc(resolveUrl(art.image)) + '" alt="' + esc(art.title) + '"' + imgInlineStyle(art.imagePos, art.imageFit) + '></div>' : "") +
       tocHtml +
       '<div class="article-body">' + bodyHtml + "</div>" +
       ctaHtml +
@@ -2106,16 +2177,69 @@
       return '<div class="field-group" style="grid-column:1/-1;"><label class="field-label" for="' + fullId + '">' + labelFull + '</label><input id="' + fullId + '" class="input" type="text" value="' + esc(joinH(p, a, s)) + '"></div>' +
         '<div class="field-group" style="grid-column:1/-1;"><label class="field-label" for="' + hlId + '">Какую фразу внутри выделить зелёным (необязательно)</label><input id="' + hlId + '" class="input" type="text" value="' + esc(a || "") + '"></div>';
     }
-    function imgFld(id, label, currentVal) {
+    function parseFocalPct(posStr) {
+      var parts = String(posStr || "50% 50%").trim().split(/\s+/);
+      var x = parseFloat(parts[0]);
+      var y = parseFloat(parts[1]);
+      if (isNaN(x)) x = 50;
+      if (isNaN(y)) y = 50;
+      return {
+        x: Math.max(0, Math.min(100, Math.round(x))),
+        y: Math.max(0, Math.min(100, Math.round(y)))
+      };
+    }
+
+    function imgFld(id, label, currentVal, currentPos, currentFit) {
       var src = currentVal ? resolveUrl(currentVal) : "";
+      var pt = parseFocalPct(currentPos || "50% 50%");
+      var posNorm = pt.x + "% " + pt.y + "%";
+      var fit = currentFit === "contain" ? "contain" : "cover";
       return '<div class="field-group" style="grid-column:1/-1;"><label class="field-label" for="' + id + '">' + label + '</label>' +
         '<div class="img-upload-row">' +
-        (src ? '<img class="img-upload-preview" id="' + id + '_prev" src="' + esc(src) + '" alt="Превью">' : '<img class="img-upload-preview" id="' + id + '_prev" src="" alt="Превью" style="display:none;">') +
-        '<input id="' + id + '" class="input" type="text" value="' + esc(currentVal || "") + '" style="flex:1;min-width:190px;">' +
+        '<div class="img-focal-stage" data-focal-for="' + id + '" title="Нажмите на важную часть фото (например, на лицо или технику), чтобы центр кадра был на ней">' +
+        '<img id="' + id + '_prev" src="' + esc(src) + '" alt="Превью" style="object-position:' + esc(posNorm) + ';object-fit:' + fit + ';' + (src ? "" : "display:none;") + '">' +
+        '<span class="img-focal-dot" id="' + id + '_dot" style="left:' + pt.x + '%;top:' + pt.y + '%;' + (fit === "contain" ? "opacity:0.35;" : "") + '"></span>' +
+        '</div>' +
+        '<div class="img-focal-controls">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+        '<input id="' + id + '" class="input" type="text" value="' + esc(currentVal || "") + '" style="flex:1;min-width:170px;">' +
         '<button type="button" class="btn btn-outline btn-sm" data-img-pick="' + id + '">Загрузить фото</button>' +
         '<input type="file" accept="image/*" id="' + id + '_file" data-img-file="' + id + '" style="display:none;">' +
-        '</div><div class="admin-note" style="margin-top:3px;">Фото автоматически сжимается под макет и ровно вписывается в рамку без сдвига блоков.</div></div>';
+        '</div>' +
+        '<div class="img-focal-presets">' +
+        '<select id="' + id + '_fit" data-img-fit="' + id + '" class="select" style="height:34px;font-size:12.5px;flex:1;min-width:190px;padding:4px 10px;">' +
+        '<option value="cover"' + (fit === "cover" ? " selected" : "") + '>Заполнить рамку (фокус по точке)</option>' +
+        '<option value="contain"' + (fit === "contain" ? " selected" : "") + '>Показать целиком (без обрезки краёв)</option>' +
+        '</select>' +
+        '<button type="button" class="mini-btn" data-focal-preset="50% 50%" data-focal-target="' + id + '">Центр</button>' +
+        '<button type="button" class="mini-btn" data-focal-preset="50% 20%" data-focal-target="' + id + '">Выше (лица)</button>' +
+        '<button type="button" class="mini-btn" data-focal-preset="50% 80%" data-focal-target="' + id + '">Ниже</button>' +
+        '</div>' +
+        '<input id="' + id + '_pos" type="hidden" value="' + esc(posNorm) + '">' +
+        '<div class="admin-note">Нажмите на нужную точку на превью слева — кадр на сайте автоматически выровняется по ней (текущий фокус: <b id="' + id + '_posLbl">' + esc(posNorm) + '</b>).</div>' +
+        '</div></div></div>';
     }
+
+    function setFocalState(container, id, posStr, fitStr) {
+      var posInp = qs("#" + id + "_pos", container);
+      var fitSel = qs("#" + id + "_fit", container);
+      var prev = qs("#" + id + "_prev", container);
+      var dot = qs("#" + id + "_dot", container);
+      var lbl = qs("#" + id + "_posLbl", container);
+      var pt = parseFocalPct(posStr !== undefined ? posStr : (posInp ? posInp.value : "50% 50%"));
+      var posNorm = pt.x + "% " + pt.y + "%";
+      var fit = fitStr !== undefined ? fitStr : (fitSel ? fitSel.value : "cover");
+      if (posInp) posInp.value = posNorm;
+      if (fitSel && fitStr !== undefined) fitSel.value = fit;
+      if (lbl) lbl.textContent = posNorm;
+      if (prev) applyImgStyle(prev, posNorm, fit);
+      if (dot) {
+        dot.style.left = pt.x + "%";
+        dot.style.top = pt.y + "%";
+        dot.style.opacity = fit === "contain" ? "0.35" : "1";
+      }
+    }
+
     function compressImageFile(file, cb) {
       var reader = new FileReader();
       reader.onload = function (ev) {
@@ -2155,6 +2279,26 @@
             if (target) target.value = dataUrl;
             if (prev) { prev.src = dataUrl; prev.style.display = "block"; }
           });
+        };
+      });
+      qsa("[data-focal-for]", container).forEach(function (stage) {
+        stage.onclick = function (e) {
+          var id = stage.getAttribute("data-focal-for");
+          var rect = stage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          var x = Math.max(0, Math.min(100, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+          var y = Math.max(0, Math.min(100, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
+          setFocalState(container, id, x + "% " + y + "%");
+        };
+      });
+      qsa("[data-focal-preset]", container).forEach(function (btn) {
+        btn.onclick = function () {
+          setFocalState(container, btn.getAttribute("data-focal-target"), btn.getAttribute("data-focal-preset"));
+        };
+      });
+      qsa("[data-img-fit]", container).forEach(function (sel) {
+        sel.onchange = function () {
+          setFocalState(container, sel.getAttribute("data-img-fit"), undefined, sel.value);
         };
       });
     }
@@ -2228,7 +2372,7 @@
           fld("hsTitle_" + i, "Заголовок карточки (H3)", it.title) +
           area("hsDesc_" + i, "Описание", it.desc, true) +
           area("hsBullets_" + i, "Список (по одному пункту на строку)", (it.bullets || []).join("\n"), true) +
-          imgFld("hsImg_" + i, "Фотография карточки", it.image) +
+          imgFld("hsImg_" + i, "Фотография карточки", it.image, it.imagePos, it.imageFit) +
           fld("hsOrder_" + i, "Текст кнопки заказа", it.orderBtnText) +
           fld("hsMore_" + i, "Текст кнопки «Подробнее»", it.moreBtnText || "Подробнее об услуге") +
           "</div></div>";
@@ -2255,7 +2399,7 @@
         headingFlds("hTitleFull", "hTitleHl", "Главный заголовок страницы (единственный H1 на сайте)", h.titlePrefix, h.titleAccent, "") +
         area("hSub", "Подзаголовок (текст под главным заголовком)", h.subtitle, true) +
         area("hChecks", "Преимущества (одна строка = один пункт)", (h.checks || []).join("\n"), true) +
-        imgFld("hImg", "Фото первого экрана", h.image) +
+        imgFld("hImg", "Фото первого экрана", h.image, h.imagePos || "50% 35%", h.imageFit) +
         fld("hImgAlt", "Alt-описание фото", h.imageAlt) +
         fld("hCtaVk", "Кнопка ВК", h.ctaVkText) +
         fld("hCtaOrd", "Кнопка «Оставить заявку»", h.ctaOrderText) +
@@ -2279,7 +2423,7 @@
         '<details class="admin-details"><summary>Блок 4. Видео, Базовые тарифы и Заявка</summary><div class="admin-details-body"><div class="admin-grid">' +
         headingFlds("vidTFull", "vidTHl", "Видео — заголовок (H2)", vid.title, vid.titleAccent, "") +
         fld("vidUrl", "Embed-ссылка видео ВК (iframe)", vid.embedUrl, true) +
-        imgFld("vidImg", "Превью видео (обложка)", vid.posterImage) +
+        imgFld("vidImg", "Превью видео (обложка)", vid.posterImage, vid.posterPos || "50% 45%", vid.posterFit) +
         fld("vidBtn", "Кнопка запуска видео", vid.playBtnText) +
         headingFlds("hpTFull", "hpTHl", "Тарифы — заголовок (H2)", hp.title, hp.titleAccent, "") +
         fld("hpBtn", "Кнопка «Полный прайс»", hp.allPricesBtnText) +
@@ -2364,7 +2508,7 @@
         headingFlds("spH1Full", "spH1Hl", "Главный заголовок страницы (единственный H1)", sp.h1Prefix, sp.h1Accent, sp.h1Suffix) +
         area("spLead", "Подзаголовок (первый абзац под H1)", sp.lead, true) +
         area("spExtra", "Дополнительный абзац условий", sp.extraLead || "", true) +
-        imgFld("spImg", "Фотография страницы услуги", sp.image) +
+        imgFld("spImg", "Фотография страницы услуги", sp.image, sp.imagePos, sp.imageFit) +
         fld("spImgAlt", "Alt-описание фото", sp.imageAlt) +
         fld("spOrdBtn", "Кнопка заказа", sp.orderBtnText) +
         fld("spFormT", "Заголовок формы заявки (H3)", sp.formTitle) +
@@ -2453,11 +2597,13 @@
       }).join("");
 
       p.innerHTML =
-        '<div class="admin-block"><h4>Страница «О мастере» (от первого лица)</h4><div class="admin-grid">' +
+        '<div class="admin-block"><h4>Страница «О мастере» (визитка и фото мастера)</h4><div class="admin-grid">' +
         headingFlds("abH1Full", "abH1Hl", "Главный заголовок страницы (единственный H1)", ab.h1Prefix, ab.h1Accent, "") +
         area("abLead", "Подзаголовок", ab.lead || "", true) +
-        area("abParas", "Абзацы текста от первого лица (один абзац = одна строка)", (ab.paragraphs || []).join("\n"), true) +
-        area("abFacts", "Преимущества справа (один факт = одна строка)", (ab.facts || []).join("\n"), true) +
+        imgFld("abImg", "Фотография мастера (с настройкой центра кадра)", ab.image || "uploads/master-portrait.webp", ab.imagePos || "50% 18%", ab.imageFit) +
+        fld("abImgAlt", "Alt-описание фото мастера", ab.imageAlt || "Частный мастер Максим Пурин", true) +
+        area("abParas", "Абзацы о работе (один абзац = одна строка)", (ab.paragraphs || []).join("\n"), true) +
+        area("abFacts", "Принципы работы в 4 карточках (одна строка = одна карточка)", (ab.facts || []).join("\n"), true) +
         fld("abEqTitle", "Заголовок блока техники (H2)", ab.equipmentTitle || "Какой техникой выполняю работы", true) +
         eqHtml +
         "</div></div>" +
@@ -2471,6 +2617,7 @@
         fld("cpMapLink", "Прямая ссылка «Открыть на Яндекс.Картах»", cp.mapLinkUrl || "", true) +
         area("cpMapHint", "Подпись географии под картой", cp.mapHint || "", true) +
         "</div></div>";
+      bindImgPickers(p);
     }
 
     function renderPaneBlog() {
@@ -2499,11 +2646,7 @@
         '<div class="field-group"><label class="field-label">Время чтения (например: 4 мин)</label><input id="artReadTime" class="input" type="text"></div>' +
         '<div class="field-group"><label class="field-label">Связанная услуга (путь, например vspashka/)</label><input id="artSvcPath" class="input" type="text"></div>' +
         '<div class="field-group" style="grid-column:1/-1;"><label class="field-label">Текст кнопки к услуге</label><input id="artSvcLabel" class="input" type="text" placeholder="Заказать вспашку земли мотоблоком"></div>' +
-        '<div class="field-group" style="grid-column:1/-1;"><label class="field-label">Изображение (путь в uploads/ или загрузка с ПК)</label>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><input id="artImage" class="input" type="text" placeholder="uploads/plowing.webp" style="flex:1;min-width:200px;">' +
-        '<button type="button" id="artPickFileBtn" class="btn btn-outline btn-sm">Выбрать фото</button>' +
-        '<input type="file" id="artImageFile" accept="image/*" style="display:none;"></div>' +
-        '<div id="artImgHint" class="admin-note" style="margin-top:4px;">Картинка автоматически подстроится под ровную сетку (16:10) и ничего не сдвинет.</div></div>' +
+        imgFld("artImage", "Изображение статьи (выбор фото и центра кадра)", "uploads/plowing.webp", "50% 50%", "cover") +
         '<div class="field-group" style="grid-column:1/-1;"><label class="field-label">Короткий анонс для карточки</label><input id="artExcerpt" class="input" type="text"></div>' +
         '<div class="field-group" style="grid-column:1/-1;"><label class="field-label">«Коротко по делу» (блок в начале статьи по методологии Маркина)</label><textarea id="artShort" class="textarea"></textarea></div>' +
         '<div class="field-group" style="grid-column:1/-1;"><label class="field-label">Текст статьи (каждая строка — абзац; формат «Подзаголовок :: Текст» создаёт раздел с содержанием)</label><textarea id="artBody" class="textarea" style="min-height:130px;"></textarea></div>' +
@@ -2529,6 +2672,12 @@
         qs("#artSvcPath").value = a.servicePath || "ceny/";
         qs("#artSvcLabel").value = a.serviceLabel || "";
         qs("#artImage").value = a.image || "";
+        var artPrev = qs("#artImage_prev", p);
+        if (artPrev) {
+          artPrev.src = resolveUrl(a.image || "uploads/plowing.webp");
+          artPrev.style.display = "block";
+        }
+        setFocalState(p, "artImage", a.imagePos || "50% 50%", a.imageFit || "cover");
         qs("#artExcerpt").value = a.excerpt || "";
         qs("#artShort").value = a.shortAnswer || "";
         if (Array.isArray(a.sections) && a.sections.length) {
@@ -2538,15 +2687,7 @@
         }
         ed.style.display = "grid";
       }
-      qs("#artPickFileBtn", p).onclick = function () { qs("#artImageFile", p).click(); };
-      qs("#artImageFile", p).onchange = function (e) {
-        var f = e.target.files[0];
-        if (!f) return;
-        compressImageFile(f, function (dataUrl) {
-          qs("#artImage", p).value = dataUrl;
-          qs("#artImgHint", p).textContent = "Фото автоматически сжато и загружено (" + Math.round(dataUrl.length / 1024) + " КБ).";
-        });
-      };
+      bindImgPickers(p);
       qs("#adminAddArticle", p).onclick = function () { showEditor(-1); };
       p.onclick = function (e) {
         var eb = e.target.closest("[data-edit-article]");
@@ -2580,6 +2721,8 @@
           readTime: qs("#artReadTime").value.trim() || "4 мин",
           category: qs("#artCat").value.trim() || "Советы",
           image: qs("#artImage").value.trim() || "uploads/hero-wide.webp",
+          imagePos: (qs("#artImage_pos") && qs("#artImage_pos").value) || "50% 50%",
+          imageFit: (qs("#artImage_fit") && qs("#artImage_fit").value) || "cover",
           excerpt: qs("#artExcerpt").value.trim(),
           shortAnswer: qs("#artShort").value.trim(),
           keyFacts: (prev && Array.isArray(prev.keyFacts)) ? prev.keyFacts : [],
@@ -2784,8 +2927,9 @@
       }).join("");
 
       p.innerHTML =
-        '<div class="admin-block"><h4>Подвал сайта</h4><div class="admin-grid">' +
+        '<div class="admin-block"><h4>Подвал сайта и юридическая подпись</h4><div class="admin-grid">' +
         area("ftDesc", "Описание под брендом в подвале", ft.desc || "", true) +
+        area("ftLegal", "Подпись о ценах (не является офертой, ст. 437 ГК РФ)", ft.legalDisclaimer || DEFAULT_CONFIG.footer.legalDisclaimer, true) +
         fld("ftCol1", "Колонка 1", ft.col1Title || "Услуги") +
         fld("ftCol2", "Колонка 2", ft.col2Title || "Разделы") +
         fld("ftCol3", "Колонка 3", ft.col3Title || "Контакты и площадки") +
@@ -2943,6 +3087,8 @@
       SITE.hero.subtitle = val("hSub");
       SITE.hero.checks = val("hChecks").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
       SITE.hero.image = val("hImg").trim() || SITE.hero.image;
+      if (val("hImg_pos") !== null) SITE.hero.imagePos = val("hImg_pos").trim() || "50% 35%";
+      if (val("hImg_fit") !== null) SITE.hero.imageFit = val("hImg_fit").trim() || "cover";
       SITE.hero.imageAlt = val("hImgAlt").trim();
       SITE.hero.ctaVkText = val("hCtaVk").trim();
       SITE.hero.ctaOrderText = val("hCtaOrd").trim();
@@ -2961,6 +3107,8 @@
         if (val("hsDesc_" + i) !== null) it.desc = val("hsDesc_" + i).trim();
         if (val("hsBullets_" + i) !== null) it.bullets = val("hsBullets_" + i).split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
         if (val("hsImg_" + i) !== null) it.image = val("hsImg_" + i).trim();
+        if (val("hsImg_" + i + "_pos") !== null) it.imagePos = val("hsImg_" + i + "_pos").trim() || "50% 50%";
+        if (val("hsImg_" + i + "_fit") !== null) it.imageFit = val("hsImg_" + i + "_fit").trim() || "cover";
         if (val("hsOrder_" + i) !== null) it.orderBtnText = val("hsOrder_" + i).trim();
         if (val("hsMore_" + i) !== null) it.moreBtnText = val("hsMore_" + i).trim();
       });
@@ -2984,6 +3132,8 @@
       SITE.video.titleAccent = vidH.accent;
       SITE.video.embedUrl = val("vidUrl").trim();
       SITE.video.posterImage = val("vidImg").trim();
+      if (val("vidImg_pos") !== null) SITE.video.posterPos = val("vidImg_pos").trim() || "50% 45%";
+      if (val("vidImg_fit") !== null) SITE.video.posterFit = val("vidImg_fit").trim() || "cover";
       SITE.video.playBtnText = val("vidBtn").trim();
 
       var hpH = splitH(val("hpTFull"), val("hpTHl"));
@@ -3031,6 +3181,8 @@
       sp.lead = val("spLead").trim();
       sp.extraLead = val("spExtra").trim();
       sp.image = val("spImg").trim() || sp.image;
+      if (val("spImg_pos") !== null) sp.imagePos = val("spImg_pos").trim() || "50% 50%";
+      if (val("spImg_fit") !== null) sp.imageFit = val("spImg_fit").trim() || "cover";
       sp.imageAlt = val("spImgAlt").trim();
       sp.orderBtnText = val("spOrdBtn").trim();
       sp.formTitle = val("spFormT").trim();
@@ -3083,6 +3235,10 @@
       SITE.about.h1Prefix = abH.prefix;
       SITE.about.h1Accent = abH.accent;
       SITE.about.lead = val("abLead").trim();
+      if (val("abImg") !== null) SITE.about.image = val("abImg").trim() || "uploads/master-portrait.webp";
+      if (val("abImg_pos") !== null) SITE.about.imagePos = val("abImg_pos").trim() || "50% 18%";
+      if (val("abImg_fit") !== null) SITE.about.imageFit = val("abImg_fit").trim() || "cover";
+      if (val("abImgAlt") !== null) SITE.about.imageAlt = val("abImgAlt").trim();
       SITE.about.paragraphs = val("abParas").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
       SITE.about.facts = val("abFacts").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
       if (val("abEqTitle") !== null) SITE.about.equipmentTitle = val("abEqTitle").trim();
@@ -3124,6 +3280,7 @@
     function collectFooterSeo() {
       if (!qs("#ftDesc")) return;
       SITE.footer.desc = val("ftDesc").trim();
+      if (val("ftLegal") !== null) SITE.footer.legalDisclaimer = val("ftLegal").trim();
       SITE.footer.col1Title = val("ftCol1").trim();
       SITE.footer.col2Title = val("ftCol2").trim();
       SITE.footer.col3Title = val("ftCol3").trim();

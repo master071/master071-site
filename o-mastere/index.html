@@ -77,36 +77,53 @@
     <section class="section">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="../">Главная</a> / <span>О мастере</span></nav>
-        <div class="section-head">
-          <h1 id="aboutH1" class="hero-title">Меня зовут <span class="accent-text">Максим Пурин</span></h1>
-          <p id="aboutLead" class="section-lead">Более 10 лет занимаюсь вспашкой земли, покосом травы, опиловкой деревьев и комплексной расчисткой участков в Ефремове и по Тульской области.</p>
-        </div>
 
-        <div class="about-grid">
-          <div id="aboutParagraphs" class="about-card">
-            <p>Здравствуйте! Меня зовут Пурин Максим, и уже больше 10 лет я лично помогаю владельцам дач, огородов и загородных домов приводить землю в порядок — от первой расчистки запущенной территории до мягкой грядки под посадку.</p>
-            <p>Работаю сам, без посредников и случайных подсобников. На участок приезжаю со своей полностью обслуженной техникой: тяжёлыми мотоблоками с плугом и коваными фрезами, мощными триммерами с леской и стальными дисками, а также бензопилами. Вам не нужно искать удлинители, топливо или инструмент.</p>
-            <p>Знаю, за что чаще всего переживают заказчики: чтобы не повредить теплицу, ягодные кусты и забор, чтобы цена не выросла в процессе и чтобы работа была сделана на совесть. Поэтому итоговую сумму согласуем до начала выезда, а оплату беру только после вашей приёмки результата (или фотоотчёта, если вы находитесь в другом городе).</p>
+        <!-- КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: фото, заголовок и принципы мастера редактируются в Админке -> «О мастере и Контакты» -->
+        <div class="about-hero-card">
+          <div class="about-photo-col">
+            <div class="about-photo-frame">
+              <img id="aboutPhotoImg" src="../uploads/master-portrait.webp" alt="Частный мастер Максим Пурин на участке со своей техникой" width="1100" height="825">
+            </div>
+            <div class="hero-stats-grid">
+              <div class="stat-tile"><span class="stat-value">&gt; 10 лет</span><span class="stat-label">Опыта в деле</span></div>
+              <div class="stat-tile"><span class="stat-value">Своя</span><span class="stat-label">Техника и ГСМ</span></div>
+              <div class="stat-tile"><span class="stat-value">0 ₽</span><span class="stat-label">Предоплаты</span></div>
+            </div>
           </div>
-          <div class="about-card">
-            <div id="aboutFacts" class="facts-grid">
-              <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Пурин Максим — личная ответственность и опыт более 10 лет</span></div>
-              <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Своя исправная техника: мотоблоки, триммеры, бензопилы</span></div>
-              <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Аккуратно работаю рядом с теплицами, посадками и забором</span></div>
-              <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Точная цена согласуется до старта и не меняется в конце</span></div>
-              <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Оплата после приёмки участка на месте или по фотоотчёту</span></div>
+
+          <div class="about-text-col">
+            <h1 id="aboutH1" class="hero-title" style="margin-bottom:2px;">Пурин Максим — <span class="accent-text">частный мастер по уходу за участком</span></h1>
+            <p id="aboutLead" class="about-lead">Более 10 лет выполняю вспашку земли мотоблоком, покос травы триммером, опиловку деревьев и расчистку участков в Ефремове и по Тульской области.</p>
+            <div id="aboutParagraphs" class="about-story">
+              <p>Работаю сам, без посредников и случайных наёмных бригад. Помогаю дачникам и владельцам частных домов приводить участки в порядок — от расчистки зарослей до готовой земли под посадку.</p>
+              <p>Приезжаю со своей полностью обслуженной техникой и топливом: тяжёлыми мотоблоками с плугом и фрезами, триммерами с леской и стальными дисками, бензопилами.</p>
+              <p>Бережно отношусь к теплицам, посадкам и заборам. Точную цену согласуем до начала выезда, а оплату принимаю только после вашей приёмки результата или по фотоотчёту.</p>
+            </div>
+            <div class="about-hero-actions">
+              <a class="btn btn-primary" href="tel:+79202746243" data-phone1-link>Позвонить: <span data-phone1-text>+7 (920) 274-62-43</span></a>
+              <a class="btn btn-vk" href="https://vk.ru/perepashka" target="_blank" rel="noopener noreferrer" data-vk-link>Написать в ВКонтакте</a>
             </div>
           </div>
         </div>
 
-        <h2 id="aboutEquipTitle" class="section-title" style="margin-top:28px;font-size:clamp(22px,2.5vw,28px);">Какой техникой выполняю работы</h2>
+        <section class="facts-band" aria-label="Принципы работы">
+          <h2 class="section-title" style="margin:0 0 14px;font-size:clamp(22px,2.5vw,28px);">Как я <span class="accent-text">подхожу к работе</span></h2>
+          <div id="aboutFacts" class="facts-grid is-two-col">
+            <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Работаю лично — сам общаюсь с заказчиком и отвечаю за качество</span></div>
+            <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Приезжаю со своей исправной техникой, инструментом и ГСМ</span></div>
+            <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Аккуратно прохожу рядом с теплицами, ягодными кустами и забором</span></div>
+            <div class="fact"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Фиксированная смета до старта и оплата только по факту работ</span></div>
+          </div>
+        </section>
+
+        <h2 id="aboutEquipTitle" class="section-title" style="margin:26px 0 0;font-size:clamp(22px,2.5vw,28px);">Какой техникой выполняю работы</h2>
         <div id="aboutEquipGrid" class="equip-grid">
           <article class="equip-card"><h3>Мотоблоки, плуг и фрезы</h3><p>Маневренные тяжёлые мотоблоки для вспашки огородов, работы внутри теплиц и подъёма плотной целины.</p></article>
           <article class="equip-card"><h3>Профессиональные триммеры</h3><p>Косим мягкую газонную траву леской и срезаем стальным диском жёсткий бурьян, крапиву и сухостой.</p></article>
           <article class="equip-card"><h3>Бензопилы и садовый инструмент</h3><p>Санитарная обрезка ветвей с земли, валка молодых деревьев, вырубка поросли, распиловка на чурбаки и корчёвка.</p></article>
         </div>
 
-        <div class="hero-cta-grid" style="margin-top:22px;max-width:780px;">
+        <div class="about-cta-row">
           <a class="btn btn-primary" href="tel:+79202746243" data-phone1-link><span data-phone1-text>+7 (920) 274-62-43</span></a>
           <a class="btn btn-amber" href="../#zayavka">Оставить заявку</a>
           <a class="btn btn-outline" href="../ceny/">Посмотреть цены</a>
@@ -161,6 +178,7 @@
       <div class="footer-bottom">
         <span>© <span id="footerYear">2026</span> <span data-brand>Мастер71</span> · <span data-domain>master071.ru</span></span>
         <div class="footer-bottom-links"><a href="../politika/">Политика</a><a href="../soglasie/">Согласие</a><a href="../blog/">Блог</a></div>
+        <p class="footer-legal" data-legal-disclaimer>Указанные цены носят информационный характер и не являются публичной офертой (ст. 437 ГК РФ). Точная стоимость работ согласуется индивидуально до выезда.</p>
       </div>
     </div>
   </footer>
