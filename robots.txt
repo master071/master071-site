@@ -1,12 +1,12 @@
 User-agent: *
-Disallow: /
+Allow: /
 Disallow: /spasibo/
 Disallow: /politika/
 Disallow: /soglasie/
-Disallow: /blog/article/
 Disallow: /worker/
 Disallow: /*.docx$
 Disallow: /README.md
+Disallow: /CNAME
 
 User-agent: Yandex
 Allow: /
