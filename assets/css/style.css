@@ -415,8 +415,9 @@ p { text-wrap: pretty; }
 .service-title { margin: 0 0 6px; font-size: clamp(17.5px, 2.3vw, var(--fs-h3)); font-weight: 900; color: var(--ink); line-height: 1.22; overflow-wrap: break-word; }
 .service-desc { margin: 0 0 10px; font-size: 14px; color: var(--ink-muted); line-height: 1.42; }
 .sublist { list-style: none; margin: 0 0 14px; padding: 10px 0 0; border-top: 1px solid var(--border); display: grid; gap: 6px; flex-grow: 1; }
-.sublist li { display: flex; align-items: flex-start; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--ink-body); line-height: 1.35; }
-.sublist svg { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.sublist li { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--ink-body); line-height: 1.35; white-space: nowrap; overflow: hidden; }
+.sublist li span { overflow: hidden; text-overflow: ellipsis; }
+.sublist svg { color: var(--accent); flex-shrink: 0; }
 .service-actions { display: grid; gap: 8px; margin-top: auto; }
 
 /* ============ КАЛЬКУЛЯТОР ============ */
@@ -1195,15 +1196,40 @@ p { text-wrap: pretty; }
   .header-order-btn { display: none; }
   /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: на мобильных экранах (<= 760px) карту скрываем, чтобы блок контактов умещался в экран */
   .map-box { display: none !important; }
-  /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: на мобильном первом экране главная перестраивается: Заголовок -> Фото -> 3 пункта -> 2 кнопки */
-  body[data-page="home"] .hero-card { display: flex; flex-direction: column; gap: 10px; }
+  /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: на мобильных экранах (<= 760px) главная и страницы услуг перестраиваются: Заголовок -> Фото -> 3 пункта (на главной) -> Кнопки */
+  body[data-page="home"] .hero-card,
+  body[data-page="vspashka"] .hero-card,
+  body[data-page="pokos"] .hero-card,
+  body[data-page="opilovka"] .hero-card { display: flex; flex-direction: column; gap: 10px; }
   body[data-page="home"] .hero-copy,
-  body[data-page="home"] .hero-visual { display: contents; }
-  body[data-page="home"] .hero-title { order: 1; margin-bottom: 0; }
-  body[data-page="home"] .hero-photo-frame { order: 2; }
+  body[data-page="home"] .hero-visual,
+  body[data-page="vspashka"] .hero-copy,
+  body[data-page="vspashka"] .hero-visual,
+  body[data-page="pokos"] .hero-copy,
+  body[data-page="pokos"] .hero-visual,
+  body[data-page="opilovka"] .hero-copy,
+  body[data-page="opilovka"] .hero-visual { display: contents; }
+  body[data-page="home"] .hero-title,
+  body[data-page="vspashka"] .hero-title,
+  body[data-page="pokos"] .hero-title,
+  body[data-page="opilovka"] .hero-title { order: 1; margin-bottom: 0; }
+  body[data-page="home"] .hero-photo-frame,
+  body[data-page="vspashka"] .hero-photo-frame,
+  body[data-page="pokos"] .hero-photo-frame,
+  body[data-page="opilovka"] .hero-photo-frame { order: 2; }
   body[data-page="home"] .hero-sub { display: none; }
+  body[data-page="vspashka"] .hero-sub,
+  body[data-page="pokos"] .hero-sub,
+  body[data-page="opilovka"] .hero-sub { order: 4; display: block; font-size: 14px; line-height: 1.42; margin: 2px 0 0; }
+  body[data-page="vspashka"] .hero-extra,
+  body[data-page="pokos"] .hero-extra,
+  body[data-page="opilovka"] .hero-extra { order: 5; }
   body[data-page="home"] .hero-checks { order: 3; margin: 2px 0; }
-  body[data-page="home"] .hero-cta-grid { order: 4; grid-template-columns: 1fr 1fr; gap: 8px; }
+  body[data-page="home"] .hero-cta-grid,
+  body[data-page="vspashka"] .hero-cta-grid,
+  body[data-page="pokos"] .hero-cta-grid,
+  body[data-page="opilovka"] .hero-cta-grid { order: 3; grid-template-columns: 1fr 1fr; gap: 8px; }
+  body[data-page="home"] .hero-cta-grid { order: 4; }
   body[data-page="home"] .hero-cta-grid [data-phone2-link],
   body[data-page="home"] .hero-cta-grid #homeHeroVk { display: none; }
   body[data-page="home"] .hero-stats-grid { order: 5; }
@@ -1250,9 +1276,18 @@ p { text-wrap: pretty; }
   .hero-sub { display: none; }
   .hero-checks { margin-bottom: 2px; gap: 5px; }
   .hero-checks li { font-size: 13.8px; }
-  body[data-page="home"] .hero-cta-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
-  body[data-page="home"] .hero-cta-grid .btn { min-height: 41px; font-size: 13.5px; padding: 7px 6px; gap: 5px; }
-  body[data-page="home"] .hero-cta-grid .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  body[data-page="home"] .hero-cta-grid,
+  body[data-page="vspashka"] .hero-cta-grid,
+  body[data-page="pokos"] .hero-cta-grid,
+  body[data-page="opilovka"] .hero-cta-grid { grid-template-columns: 1fr 1fr; gap: 7px; }
+  body[data-page="home"] .hero-cta-grid .btn,
+  body[data-page="vspashka"] .hero-cta-grid .btn,
+  body[data-page="pokos"] .hero-cta-grid .btn,
+  body[data-page="opilovka"] .hero-cta-grid .btn { min-height: 41px; font-size: 13.5px; padding: 7px 6px; gap: 5px; }
+  body[data-page="home"] .hero-cta-grid .btn svg,
+  body[data-page="vspashka"] .hero-cta-grid .btn svg,
+  body[data-page="pokos"] .hero-cta-grid .btn svg,
+  body[data-page="opilovka"] .hero-cta-grid .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
   .hero-photo-frame { max-height: 180px; border-radius: 14px; }
   .hero-stats-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .stat-tile { padding: 7px 4px; border-radius: 11px; }
@@ -1283,7 +1318,7 @@ p { text-wrap: pretty; }
 }
 
 @media (max-width: 540px) {
-  body:not([data-page="home"]) .hero-cta-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+  body[data-page="ceny"] .hero-cta-grid { grid-template-columns: 1fr; gap: 8px; }
   .price-row { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; }
   .price-row > span:first-child { width: 100%; font-size: 14px; }
   .price-row b, .price-row strong {
@@ -1298,16 +1333,23 @@ p { text-wrap: pretty; }
 }
 
 @media (max-width: 380px) {
-  body[data-page="home"] .hero-cta-grid .btn { font-size: 12.2px; padding: 7px 4px; gap: 4px; }
-  body[data-page="home"] .hero-cta-grid .btn svg { width: 13px; height: 13px; }
+  body[data-page="home"] .hero-cta-grid .btn,
+  body[data-page="vspashka"] .hero-cta-grid .btn,
+  body[data-page="pokos"] .hero-cta-grid .btn,
+  body[data-page="opilovka"] .hero-cta-grid .btn { font-size: 12.2px; padding: 7px 4px; gap: 4px; }
+  body[data-page="home"] .hero-cta-grid .btn svg,
+  body[data-page="vspashka"] .hero-cta-grid .btn svg,
+  body[data-page="pokos"] .hero-cta-grid .btn svg,
+  body[data-page="opilovka"] .hero-cta-grid .btn svg { width: 13px; height: 13px; }
 }
 
 @media (max-width: 360px) {
   .container { padding-inline: 10px; }
+  .sublist li { font-size: 12.3px; gap: 5px; }
   .btn { font-size: 13.5px; padding: 8px 10px; }
   .contact-phone-num { font-size: 15px; }
   .stat-value { font-size: 14px; }
 }
 @media (max-width: 345px) {
-  .form-row-2, body[data-page="home"] .hero-cta-grid { grid-template-columns: 1fr; }
+  .form-row-2, body[data-page="home"] .hero-cta-grid, body[data-page="vspashka"] .hero-cta-grid, body[data-page="pokos"] .hero-cta-grid, body[data-page="opilovka"] .hero-cta-grid { grid-template-columns: 1fr; }
 }
