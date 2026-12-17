@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "master71_site_v7";
+  var STORAGE_KEY = "master71_site_v8";
   var COOKIE_KEY = "master71_cookies_accepted";
   var CRM_KEY = "master71_crm_leads_v1";
 
@@ -80,6 +80,17 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatPriceHtml(s) {
+    var html = esc(s);
+    html = html.replace(/(?:(?:от|до)\s+)?\d[\d\s\u00A0–-]*[\s\u00A0]+₽/gi, function (m) {
+      return '<span class="price-nowrap">' + m.replace(/\s+/g, "\u00A0") + "</span>";
+    });
+    html = html.replace(/(\d[\d\s\u00A0–-]*)[\s\u00A0]+(см|мин|соток|сотки|сотка)\b/gi, function (_m, num, unit) {
+      return '<span class="price-nowrap">' + num.replace(/\s+/g, "\u00A0") + "\u00A0" + unit + "</span>";
+    });
+    return html;
+  }
+
   function formatRub(val) {
     return String(Math.round(val)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0₽";
   }
@@ -151,9 +162,9 @@
     return ' style="object-position:' + esc(p) + ';object-fit:' + f + ';"';
   }
 
-  /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: безопасный рендер жирного текста (**текст**) и кликабельных ссылок ([текст](адрес)) внутри статей блога */
+  /* КОММЕНТАРИЙ ДЛЯ КОРРЕКТИРОВКИ: безопасный рендер жирного текста (**текст**), неразрывных цен (₽) и кликабельных ссылок ([текст](адрес)) */
   function renderRichText(str) {
-    var s = esc(str).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    var s = formatPriceHtml(str).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     return s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_m, label, rawHref) {
       var href = String(rawHref || "").trim().replace(/&amp;/g, "&");
       if (!href || /^javascript:/i.test(href)) return label;
@@ -1725,7 +1736,8 @@
       applyLocalAndFinish();
       return;
     }
-    fetch(resolveUrl("assets/data/site.json"), { cache: "no-store" })
+    var jsonUrl = resolveUrl("assets/data/site.json") + "?_v=" + Math.floor(Date.now() / 30000);
+    fetch(jsonUrl, { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; })
       .then(function (json) {
@@ -2064,7 +2076,7 @@
         }
         var priceText = svc ? ((svc.rateMax ? "" : (item.pricePrefix || svc.pricePrefix || "")) + formatServiceRate(svc, false) + (item.priceSuffix || "")) : "";
         var bulletsHtml = (item.bullets || []).map(function (b) {
-          return "<li>" + checkSvg(17) + "<span>" + esc(b) + "</span></li>";
+          return "<li>" + checkSvg(17) + "<span>" + formatPriceHtml(b) + "</span></li>";
         }).join("");
         return '<article class="service-card">' +
           '<div class="service-thumb"><img src="' + esc(resolveUrl(item.image)) + '" alt="' + esc(item.imageAlt || item.title) + '"' + imgInlineStyle(item.imagePos, item.imageFit) + ' loading="lazy" width="640" height="400"></div>' +
@@ -2072,7 +2084,7 @@
           '<div class="service-top-row"><span class="service-tag">' + esc(item.tag) + '</span>' +
           '<span class="service-price" data-price-key="' + esc(item.priceKey) + '" data-price-prefix="' + esc(item.pricePrefix || "") + '" data-price-suffix="' + esc(item.priceSuffix || "") + '">' + esc(priceText) + "</span></div>" +
           '<h3 class="service-title">' + esc(item.title) + "</h3>" +
-          '<p class="service-desc">' + esc(item.desc) + "</p>" +
+          '<p class="service-desc">' + formatPriceHtml(item.desc) + "</p>" +
           '<ul class="sublist">' + bulletsHtml + "</ul>" +
           '<div class="service-actions">' +
           '<a class="btn btn-primary btn-block" href="#zayavka" data-pick-service="' + esc(item.pickService) + '">' + esc(item.orderBtnText) + ' <span class="btn-arrow-circle" aria-hidden="true">→</span></a>' +
